@@ -1,6 +1,6 @@
 # NBA player archetypes
 
-**379 players · 9 statistics · 6 playing roles**  
+**2025–26 regular season · 379 players · 9 statistics · 6 playing roles**  
 [Explore the notebook](notebooks/archetypes.ipynb) · [View the 3D projection](visualisations/pca.png)
 
 What distinguishes an offensive creator from a secondary playmaker? I used K-means to group NBA players by how they play, leaving listed position out of the model.
@@ -30,20 +30,24 @@ Closeness measures how typical a player's statistical profile is for the role. I
 2. Standardised seven per-100-possession statistics and two shooting rates so that scoring volume would not dominate the distance calculation.
 3. Examined the elbow curve and compared three to six clusters. I chose six for interpretability and named each role from its average statistics.
 4. Used silhouette scores to explore overlap and within-group distance percentiles to flag unusual profiles. The three PCA axes capture **71.9%** of the variance. Clustering uses all nine features.
-5. Applied the fitted model to 2026–27 NBA Stats data and plotted individual players against the reference sample.
+5. Built an optional function to compare a 2026–27 player against the fixed reference sample using NBA Stats.
+
+## How distinct are the roles?
+
+The mean silhouette score was **0.155**. For **32 of 379 players (8.4%)**, the average distance to players in another group was smaller than the average distance to their own group. K-means assigns players by the closest centre, so these two measures can disagree. Treat the roles as overlapping descriptions of play style.
 
 ## Run locally
 
-The notebook includes saved results. To refit the model, supply the original `per100.csv`, `shooting.csv` and `positions.csv` in [data/raw](data/raw/). The source files and their season are unconfirmed. The live API section alone cannot reproduce the training data.
+The [three raw tables](data/raw/) and [cleaned snapshot](data/cleaned_players.csv) are included. The notebook rebuilds the sample and checks every value against the snapshot before fitting. The positions table identifies the season. The original download URLs are unavailable.
 
-From the repository root, run these commands in a Python virtual environment.
+From the repository root, run these commands in a Python 3.12 virtual environment.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyter lab notebooks/archetypes.ipynb
 ```
 
-Run the cells in order. Interactive Plotly charts require a live notebook session. Check the cluster labels against the centroids after refitting, as cluster numbers can change.
+Run all cells in order. The core analysis works offline after installation. To try a live comparison, uncomment the final call to `compare_player`. It requires access to NBA Stats and a player with 2026–27 shooting attempts and possessions. Interactive Plotly charts require a live notebook session. Check the cluster labels against the centroids after refitting, as cluster numbers can change.
 
 ## Limits
 

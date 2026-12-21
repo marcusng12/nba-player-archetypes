@@ -3,4 +3,8 @@
 __pycache__/
 .ipynb_checkpoints/
 *.csv
+!data/raw/per100.csv
+!data/raw/positions.csv
+!data/raw/shooting.csv
+!data/cleaned_players.csv
 .DS_Store
