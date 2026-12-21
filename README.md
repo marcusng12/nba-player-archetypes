@@ -49,6 +49,8 @@ python -m jupyter lab notebooks/archetypes.ipynb
 
 Run all cells in order. The core analysis works offline after installation. To try a live comparison, uncomment the final call to `compare_player`. It requires access to NBA Stats and a player with 2026–27 shooting attempts and possessions. Interactive Plotly charts require a live notebook session. Check the cluster labels against the centroids after refitting, as cluster numbers can change.
 
+An interactive 3D model is also available, where you may enter a player's name and visualise their current 2026-27 regular season stats to predict their archetypes.
+
 ## Limits
 
 The minutes threshold excludes low-minute players. Box scores miss off-ball movement and defensive assignments, so the role names are interpretations. A useful next test would be to repeat the analysis across seasons and measure how often players switch roles.
